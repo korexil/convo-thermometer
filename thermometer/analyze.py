@@ -110,8 +110,12 @@ def top2_speakers(msgs):
 
 def report(log_dir: Path, speakers=None):
     msgs = parse_all(log_dir)
+    if not msgs:
+        return '# 对话温度计 · 元数据层报告\n\n未找到可分析的消息。'
     if speakers is None:
         speakers = top2_speakers(msgs)
+    if not speakers:
+        return '# 对话温度计 · 元数据层报告\n\n未找到可分析的说话人。'
     A, B = speakers[0], speakers[1] if len(speakers) > 1 else '(无)'
     msgs = [m for m in msgs if m['speaker'] in (A, B)]
     by_date = defaultdict(list)

@@ -27,6 +27,12 @@ python3 thermometer/analyze.py examples/sample-logs
 python3 thermometer/analyze.py your-logs/ --speakers "阿月,阿星"
 ```
 
+输入目录没有可解析消息时会返回一份明确的空报告，不会崩溃。运行回归测试：
+
+```bash
+python3 -m unittest
+```
+
 输出markdown报告：每日特征表 + 趋势火花线 + 日内节奏 + **异动检测**
 （相对前3日均值偏离>50%的日子会被标出来——吵架、热恋、冷淡，曲线都先知道）。
 
